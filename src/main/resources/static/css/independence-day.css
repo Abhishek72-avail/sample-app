@@ -1,0 +1,272 @@
+/* India Independence Day Theme CSS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #ff9933 0%, #ffffff 50%, #138808 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header Styles */
+.header {
+    text-align: center;
+    padding: 40px 0;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 10px;
+    background: linear-gradient(90deg, #ff9933 33.33%, #ffffff 33.33%, #ffffff 66.66%, #138808 66.66%);
+}
+
+.header h1 {
+    color: #000080;
+    font-size: 3.5em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3), 0 0 10px #ff9933; }
+    to { text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3), 0 0 20px #138808; }
+}
+
+.header h2 {
+    color: #ff9933;
+    font-size: 1.8em;
+    margin-bottom: 20px;
+}
+
+.independence-date {
+    font-size: 1.2em;
+    color: #138808;
+    font-weight: bold;
+}
+
+/* Flag Animation */
+.flag-container {
+    display: flex;
+    justify-content: center;
+    margin: 30px 0;
+}
+
+.indian-flag {
+    width: 300px;
+    height: 200px;
+    border: 3px solid #000;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    animation: wave 3s ease-in-out infinite;
+}
+
+@keyframes wave {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(1deg); }
+    75% { transform: rotate(-1deg); }
+}
+
+.flag-stripe {
+    height: 33.33%;
+    position: relative;
+}
+
+.saffron { background-color: #ff9933; }
+.white { 
+    background-color: #ffffff; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.green { background-color: #138808; }
+
+.chakra {
+    width: 50px;
+    height: 50px;
+    border: 2px solid #000080;
+    border-radius: 50%;
+    position: relative;
+    animation: spin 4s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.chakra::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 2px;
+    height: 40px;
+    background: #000080;
+    transform: translate(-50%, -50%);
+}
+
+.chakra::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 40px;
+    height: 2px;
+    background: #000080;
+    transform: translate(-50%, -50%);
+}
+
+/* Cards Section */
+.cards-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin: 40px 0;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-top: 5px solid #ff9933;
+    border-bottom: 5px solid #138808;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.card h3 {
+    color: #000080;
+    font-size: 1.8em;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #333;
+    font-size: 1.1em;
+    line-height: 1.6;
+}
+
+/* Quotes Section */
+.quotes-section {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    padding: 40px;
+    margin: 40px 0;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.quote {
+    font-size: 1.4em;
+    font-style: italic;
+    color: #000080;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.quote-author {
+    font-size: 1.1em;
+    color: #ff9933;
+    font-weight: bold;
+}
+
+/* Fireworks Animation */
+.fireworks {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.firework {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    animation: firework 2s ease-out infinite;
+}
+
+@keyframes firework {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(2);
+        opacity: 0;
+    }
+}
+
+.firework:nth-child(1) { background: #ff9933; top: 20%; left: 20%; animation-delay: 0s; }
+.firework:nth-child(2) { background: #ffffff; top: 30%; left: 80%; animation-delay: 0.5s; }
+.firework:nth-child(3) { background: #138808; top: 60%; left: 30%; animation-delay: 1s; }
+.firework:nth-child(4) { background: #000080; top: 70%; left: 70%; animation-delay: 1.5s; }
+
+/* Navigation */
+.nav-links {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 30px 0;
+}
+
+.nav-link {
+    background: linear-gradient(45deg, #ff9933, #138808);
+    color: white;
+    padding: 15px 30px;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.nav-link:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    background: linear-gradient(45deg, #138808, #ff9933);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .header h1 { font-size: 2.5em; }
+    .header h2 { font-size: 1.4em; }
+    .indian-flag { width: 250px; height: 167px; }
+    .cards-section { grid-template-columns: 1fr; }
+    .nav-links { flex-direction: column; align-items: center; }
+}

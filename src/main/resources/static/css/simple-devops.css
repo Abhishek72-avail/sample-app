@@ -1,0 +1,404 @@
+/* Simple DevOps Day 28 - Independence Day Theme */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Roboto:wght@400;500;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff9933 0%, #ffffff 50%, #138808 100%);
+    min-height: 100vh;
+    color: #333;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Add animated background pattern */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(255, 153, 51, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(19, 136, 8, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(255, 215, 0, 0.05) 0%, transparent 50%);
+    z-index: -1;
+    animation: backgroundShift 15s ease-in-out infinite;
+}
+
+@keyframes backgroundShift {
+    0%, 100% { transform: translateX(0) translateY(0); }
+    33% { transform: translateX(-10px) translateY(-5px); }
+    66% { transform: translateX(10px) translateY(5px); }
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    padding: 50px 30px;
+    background: 
+        linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.95)),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ff9933' fill-opacity='0.03'%3E%3Cpath d='M30 30c8.284 0 15-6.716 15-15S38.284 0 30 0 15 6.716 15 15s6.716 15 15 15zm0 15c8.284 0 15-6.716 15-15s-6.716-15-15-15-15 6.716-15 15 6.716 15 15 15z'/%3E%3C/g%3E%3C/svg%3E");
+    border-radius: 25px;
+    margin-bottom: 40px;
+    box-shadow: 
+        0 15px 40px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    border: 4px solid #ffd700;
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background: 
+        repeating-linear-gradient(
+            90deg,
+            #ff9933 0px,
+            #ff9933 20px,
+            #ffffff 20px,
+            #ffffff 40px,
+            #138808 40px,
+            #138808 60px
+        );
+    border-radius: 25px 25px 0 0;
+}
+
+.main-title {
+    font-size: 4em;
+    color: #000080;
+    margin-bottom: 20px;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+    animation: titleGlow 3s ease-in-out infinite alternate;
+    font-weight: 700;
+}
+
+@keyframes titleGlow {
+    from { 
+        text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3), 0 0 20px #ff9933; 
+        transform: scale(1);
+    }
+    to { 
+        text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3), 0 0 30px #138808; 
+        transform: scale(1.02);
+    }
+}
+
+.subtitle {
+    font-size: 2em;
+    color: #ff9933;
+    margin-bottom: 25px;
+    font-weight: 600;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.flag-emoji {
+    font-size: 5em;
+    margin: 30px 0;
+    animation: flagWave 3s ease-in-out infinite;
+    filter: drop-shadow(3px 3px 6px rgba(0, 0, 0, 0.3));
+}
+
+@keyframes flagWave {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    25% { transform: scale(1.1) rotate(3deg); }
+    50% { transform: scale(1.05) rotate(0deg); }
+    75% { transform: scale(1.1) rotate(-3deg); }
+}
+
+/* Content Cards */
+.content-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 35px;
+    margin: 50px 0;
+}
+
+.card {
+    background: 
+        linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.95)),
+        url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23138808' fill-opacity='0.02'%3E%3Cpath d='M20 20c5.523 0 10-4.477 10-10S25.523 0 20 0 10 4.477 10 10s4.477 10 10 10zm0 10c5.523 0 10-4.477 10-10s-4.477-10-10-10-10 4.477-10 10 4.477 10 10 10z'/%3E%3C/g%3E%3C/svg%3E");
+    border-radius: 25px;
+    padding: 45px;
+    text-align: center;
+    box-shadow: 
+        0 12px 35px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    transition: all 0.4s ease;
+    border: 3px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #ff9933, #138808);
+    border-radius: 25px 25px 0 0;
+}
+
+.card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #138808, #ff9933);
+    border-radius: 0 0 25px 25px;
+}
+
+.card:hover {
+    transform: translateY(-15px) scale(1.03);
+    box-shadow: 
+        0 20px 50px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    border-color: #ffd700;
+}
+
+.card-icon {
+    font-size: 3.5em;
+    margin-bottom: 25px;
+    display: block;
+    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.2));
+    animation: iconBounce 2s ease-in-out infinite;
+}
+
+@keyframes iconBounce {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+}
+
+.card h3 {
+    color: #000080;
+    font-size: 2em;
+    margin-bottom: 25px;
+    font-weight: 700;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.card p {
+    color: #444;
+    font-size: 1.15em;
+    line-height: 1.7;
+    font-weight: 400;
+}
+
+/* Motivational Section */
+.motivation-section {
+    background: 
+        linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.95)),
+        url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ff9933' fill-opacity='0.02'%3E%3Cpath d='M40 40c11.046 0 20-8.954 20-20S51.046 0 40 0 20 8.954 20 20s8.954 20 20 20zm0 20c11.046 0 20-8.954 20-20s-8.954-20-20-20-20 8.954-20 20 8.954 20 20 20z'/%3E%3C/g%3E%3C/svg%3E");
+    border-radius: 25px;
+    padding: 60px;
+    margin: 50px 0;
+    text-align: center;
+    box-shadow: 
+        0 18px 45px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    border: 4px solid #ffd700;
+    position: relative;
+}
+
+.motivation-section::before {
+    content: '"';
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 8em;
+    color: #ff9933;
+    opacity: 0.3;
+    font-family: serif;
+}
+
+.motivation-title {
+    font-size: 2.8em;
+    color: #000080;
+    margin-bottom: 35px;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.motivation-quote {
+    font-size: 1.5em;
+    color: #333;
+    font-style: italic;
+    margin-bottom: 25px;
+    line-height: 1.8;
+    font-weight: 400;
+}
+
+.motivation-author {
+    font-size: 1.3em;
+    color: #ff9933;
+    font-weight: 600;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Independence Day Section */
+.independence-section {
+    background: linear-gradient(135deg, #ff9933, #138808);
+    color: white;
+    border-radius: 25px;
+    padding: 60px;
+    margin: 50px 0;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.independence-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: 
+        repeating-conic-gradient(
+            from 0deg,
+            transparent 0deg,
+            rgba(255, 255, 255, 0.1) 10deg,
+            transparent 20deg
+        );
+    animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.independence-title {
+    font-size: 3.2em;
+    margin-bottom: 25px;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+    font-weight: 700;
+    position: relative;
+    z-index: 2;
+}
+
+.independence-message {
+    font-size: 1.4em;
+    line-height: 1.8;
+    margin-bottom: 25px;
+    position: relative;
+    z-index: 2;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Navigation Links */
+.nav-links {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin: 40px 0;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    background: linear-gradient(135deg, #ff9933, #138808);
+    color: white;
+    padding: 18px 35px;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 1.1em;
+    transition: all 0.4s ease;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    border: 3px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-link::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #138808, #000080);
+    transition: left 0.4s ease;
+    z-index: -1;
+}
+
+.nav-link:hover::before {
+    left: 0;
+}
+
+.nav-link:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    border-color: #ffd700;
+}
+
+/* Simple Animations */
+.fade-in {
+    animation: fadeInUp 1s ease-out;
+}
+
+@keyframes fadeInUp {
+    from { 
+        opacity: 0; 
+        transform: translateY(30px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+.bounce {
+    animation: bounceEffect 2s infinite;
+}
+
+@keyframes bounceEffect {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-15px); }
+    60% { transform: translateY(-8px); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .main-title { font-size: 3em; }
+    .subtitle { font-size: 1.6em; }
+    .content-grid { grid-template-columns: 1fr; gap: 25px; }
+    .nav-links { flex-direction: column; align-items: center; }
+    .motivation-section, .independence-section { padding: 40px 25px; }
+    .container { padding: 15px; }
+    .header { padding: 40px 25px; }
+    .card { padding: 35px; }
+}
+
+@media (max-width: 480px) {
+    .main-title { font-size: 2.5em; }
+    .flag-emoji { font-size: 4em; }
+    .card { padding: 25px; }
+    .motivation-title { font-size: 2.2em; }
+    .independence-title { font-size: 2.5em; }
+    .motivation-section, .independence-section { padding: 30px 20px; }
+}
